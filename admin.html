@@ -53,6 +53,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--honey);outline-o
 .btn.del{color:var(--red-deep)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font:inherit;font-size:.92rem;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.seg-btn .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.seg-btn.green .dot{background:var(--leaf)} .seg-btn.red .dot{background:var(--red)}
+.seg-btn.on{font-weight:700;box-shadow:inset 0 0 0 1px currentColor}
+.seg-btn.on.green{border-color:var(--leaf);background:var(--leaf-soft);color:var(--leaf)}
+.seg-btn.on.red{border-color:var(--red);background:var(--red-soft);color:var(--red-deep)}
 .price-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center;margin-top:6px}
 .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
 .center{text-align:center;padding:60px 0}
@@ -284,7 +291,9 @@ function renderProducts() {
         '<button class="btn sm" onclick="move(\'products\',' + i + ',1)" aria-label="아래로">↓</button>' +
         '<button class="btn sm del" onclick="removeAt(\'products\',' + i + ')">삭제</button></div></div>' +
       '<div class="grid2"><div><label>이름</label><input data-p="' + b + '.name"></div>' +
-      '<div><label>색</label><select data-p="' + b + '.color"><option value="green">초록 (알뜰)</option><option value="red">빨강 (선물)</option></select></div></div>' +
+      '<div><label>색</label><div class="seg" role="radiogroup" aria-label="상품 색">' +
+        segBtn(i, "green", "초록 (알뜰)", p.color === "green") + segBtn(i, "red", "빨강 (선물)", p.color !== "green") +
+      '</div></div></div>' +
       '<label>설명</label><input data-p="' + b + '.desc">' +
       '<label>무게별 가격</label>' +
       p.prices.map(function (x, j) {
@@ -295,6 +304,15 @@ function renderProducts() {
       '<div style="margin-top:8px"><button class="btn sm" onclick="addPrice(' + i + ')">+ 무게 추가</button></div>' +
     '</div>';
   }).join("");
+}
+/* 색 고르기: 휴대폰 기본 선택창 대신 화면 안 두 버튼 */
+function segBtn(i, v, label, on) {
+  return '<button type="button" role="radio" aria-checked="' + on + '" class="seg-btn ' + v + (on ? " on" : "") + '" onclick="setColor(' + i + ',\'' + v + '\',this)"><span class="dot"></span>' + label + '</button>';
+}
+function setColor(i, v, b) {
+  S.products[i].color = v;
+  b.parentNode.querySelectorAll(".seg-btn").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+  markDirty(true);
 }
 function addProduct() { S.products.push({ name: "새 상품", color: "red", desc: "", prices: [{ kg: "5kg", price: 0 }] }); renderAll(); markDirty(true); }
 function addPrice(i) { S.products[i].prices.push({ kg: "", price: 0 }); renderAll(); markDirty(true); }

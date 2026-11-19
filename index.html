@@ -60,9 +60,11 @@ header.hero{padding:28px 0 8px;text-align:center}
 @keyframes drip{0%,30%{transform:scaleY(.4);opacity:1}80%{transform:scaleY(1.1);opacity:1}100%{transform:scaleY(1.1);opacity:0}}
 /* 바로가기: 스크롤해도 위에 붙어 있는 4칸 */
 nav.jump{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 0;margin:14px 0 0}
-nav.jump .in{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-nav.jump a{display:flex;align-items:center;justify-content:center;min-height:40px;color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:4px 6px;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap;text-align:center}
-nav.jump a:hover,nav.jump a.on{border-color:var(--red);color:var(--red)}
+/* 한 줄 막대 안에 탭을 넣고, 지금 보고 있는 칸만 빨갛게 채움 */
+nav.jump .in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:var(--shadow)}
+nav.jump a{display:flex;align-items:center;justify-content:center;min-height:38px;color:var(--muted);text-decoration:none;background:transparent;border:0;padding:4px 6px;border-radius:12px;font-size:.9rem;font-weight:500;white-space:nowrap;text-align:center;transition:background .2s,color .2s,box-shadow .2s}
+nav.jump a:hover{color:var(--red);background:var(--surface-2)}
+nav.jump a.on{background:var(--red);color:#fff;font-weight:700;box-shadow:0 2px 8px color-mix(in srgb,var(--red) 35%,transparent)}
 
 /* 상품 */
 .products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -179,7 +181,8 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 0 48px
   header.hero{padding-top:20px}
   .hero-apple{width:110px;height:110px}
   .hero p{font-size:.95rem}
-  nav.jump a{font-size:.85rem;padding:4px 2px}
+  nav.jump .in{padding:3px;border-radius:14px}
+  nav.jump a{font-size:.82rem;padding:4px 0;min-height:36px;border-radius:11px}
   .oform .two{grid-template-columns:1fr}
   .btns.order{grid-template-columns:1fr 1fr}
   .btns.order .btn:first-child{grid-column:1 / -1}
@@ -197,8 +200,8 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 0 48px
 }
 @media (max-width:350px){
   .wrap{padding:0 12px}
-  nav.jump .in{gap:4px}
-  nav.jump a{font-size:.78rem}
+  nav.jump .in{gap:0}
+  nav.jump a{font-size:.72rem}
   .price .won{font-size:1.15rem}
   .step button{width:36px;height:36px}
 }
