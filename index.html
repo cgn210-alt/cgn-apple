@@ -357,7 +357,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 0 48px
   </section>
 
   <footer>사내게시판 전체공지 글(2022–2026)을 바탕으로 만들었습니다. 원문은 그룹웨어 로그인 후 볼 수 있습니다.
-    <div style="margin-top:14px"><a class="btn ghost" href="admin.html" style="font-size:.85rem;padding:7px 14px">관리자 페이지 열기</a></div>
+    <div style="margin-top:14px"><a class="btn ghost fresh" href="admin.html" style="font-size:.85rem;padding:7px 14px">관리자 페이지 열기</a></div>
   </footer>
 </div>
 
@@ -372,6 +372,11 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 0 48px
 <script>
 const won = n => (+n || 0).toLocaleString('ko-KR') + '원';
 const $ = s => document.querySelector(s);
+/* 관리자 페이지 열기: 휴대폰에 저장된 예전 화면 대신 항상 최신 화면을 받도록 주소에 시각을 붙임 */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.fresh'); if (!a) return;
+  a.href = a.getAttribute('href').split('?')[0] + '?t=' + Date.now();
+}, true);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
 let C = DEFAULT_CONTENT;

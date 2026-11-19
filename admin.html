@@ -95,7 +95,7 @@ pre{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:
     </div>
     <div class="tools">
       <span class="who hidden" id="bandWho"></span>
-      <a class="btn sm" href="./" target="_blank" rel="noopener">앱 보기</a>
+      <a class="btn sm fresh" href="./" target="_blank" rel="noopener">앱 보기</a>
       <button class="btn sm hidden" id="bandOut" onclick="firebase.auth().signOut()">로그아웃</button>
     </div>
   </div>
@@ -214,6 +214,11 @@ pre{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:
 <script>
 var db, me, S, dirty = false, isMaster = false;
 function el(id) { return document.getElementById(id); }
+/* 앱 보기: 휴대폰에 저장된 예전 화면 대신 항상 최신 화면을 받도록 주소에 시각을 붙임 */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a.fresh"); if (!a) return;
+  a.href = a.getAttribute("href").split("?")[0] + "?t=" + Date.now();
+}, true);
 function screen(id) { ["setupScreen","loginScreen","deniedScreen","appScreen"].forEach(function (s) { el(s).classList.toggle("hidden", s !== id); }); el("savebar").classList.toggle("hidden", id !== "appScreen"); }
 function lc(s) { return String(s || "").toLowerCase(); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
