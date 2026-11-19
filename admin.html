@@ -53,6 +53,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--honey);outline-o
 .btn.del{color:var(--red-deep)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
+.past{display:flex;gap:10px;align-items:baseline;padding:10px 14px;margin:6px 0;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.9rem}
+.past strong{color:var(--ink);flex-shrink:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font:inherit;font-size:.92rem;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .seg-btn .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
@@ -189,7 +191,7 @@ pre{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:
 
     <div class="card">
       <div class="head"><h2>지난 이야기</h2><button class="btn sm" onclick="addStory()">+ 새 이야기 (맨 위에)</button></div>
-      <p class="muted" style="margin:0">맨 위 이야기가 '올해' 표시로 펼쳐져 보입니다.</p>
+      <p class="muted" style="margin:0">맨 위 이야기가 '올해' 표시로 펼쳐져 보입니다. 지난해 이야기는 앱에 그대로 나오고, 여기서는 목록만 보입니다.</p>
       <div id="stories"></div>
     </div>
   </div>
@@ -327,6 +329,8 @@ function removePrice(i, j) { S.products[i].prices.splice(j, 1); renderAll(); mar
 function renderStories() {
   el("stories").innerHTML = S.story.map(function (s, i) {
     var b = "story." + i;
+    /* 지난해 이야기는 고칠 일이 없어 연도·제목만 한 줄로 보여 줌 (내용은 그대로 저장·표시됨) */
+    if (i > 0) return '<div class="past"><strong>' + esc(s.yr) + '</strong><span>' + esc(s.title) + '</span></div>';
     return '<div class="sub">' +
       '<div class="head"><strong>' + esc(s.yr || "새 이야기") + (i === 0 ? " · 올해" : "") + '</strong><div class="tools">' +
         '<button class="btn sm" onclick="move(\'story\',' + i + ',-1)" aria-label="위로">↑</button>' +
