@@ -44,6 +44,47 @@
           "$other": { ".validate": false }
         }
       }
+    },
+    "thanksWheel": {
+      "names": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'"
+      },
+      "tokens": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'",
+        "$t": { ".read": true }
+      },
+      "entries": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'",
+        "$t": {
+          ".read": true,
+          ".write": "!data.exists() && root.child('thanksWheel/tokens').child($t).exists()",
+          ".validate": "newData.hasChildren(['prize', 'at'])",
+          "prize": {
+            ".validate": "(newData.val() == 'coffee' && newData.parent().parent().parent().child('stock/coffee').val() == root.child('thanksWheel/stock/coffee').val() - 1) || (newData.val() == 'pretzel' && newData.parent().parent().parent().child('stock/pretzel').val() == root.child('thanksWheel/stock/pretzel').val() - 1)"
+          },
+          "at": { ".validate": "newData.val() == now" },
+          "$other": { ".validate": false }
+        }
+      },
+      "stock": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase() == 'cgn210@cgnmail.net'",
+        "coffee": {
+          ".write": "newData.isNumber() && newData.val() == data.val() - 1 && newData.val() >= 0 && newData.parent().parent().child('entries').child(newData.parent().child('last').val() + '').child('prize').val() == 'coffee'",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "pretzel": {
+          ".write": "newData.isNumber() && newData.val() == data.val() - 1 && newData.val() >= 0 && newData.parent().parent().child('entries').child(newData.parent().child('last').val() + '').child('prize').val() == 'pretzel'",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "last": {
+          ".write": "newData.isString() && root.child('thanksWheel/tokens').child(newData.val()).exists() && !root.child('thanksWheel/entries').child(newData.val()).exists()"
+        },
+        "total": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
     }
   }
 }
